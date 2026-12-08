@@ -12,6 +12,7 @@ endif()
 option(BUILD_EXAMPLES "Build examples" OFF)
 
 find_package(ament_cmake_auto REQUIRED)
+find_package(autoware_cmake REQUIRED)
 ament_auto_find_build_dependencies()
 
 ament_auto_add_library(${PROJECT_NAME} SHARED
@@ -50,4 +51,4 @@ if(BUILD_EXAMPLES)
   )
 endif()
 
-ament_auto_package()
+autoware_ament_auto_package(EXPORT_LIBRARY_TARGETS)

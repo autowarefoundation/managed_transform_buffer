@@ -12,6 +12,7 @@
   <author email="amadeusz.szymko.2@tier4.jp">Amadeusz Szymko</author>
 
   <buildtool_depend>ament_cmake_auto</buildtool_depend>
+  <buildtool_depend version_gte="1.5.0">autoware_cmake</buildtool_depend>
 
   <depend condition="$ENABLE_AGNOCAST == 1">autoware_agnocast_wrapper</depend>
   <depend>geometry_msgs</depend>
