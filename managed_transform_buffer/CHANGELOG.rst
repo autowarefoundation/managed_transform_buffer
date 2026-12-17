@@ -2,6 +2,35 @@
 Changelog for package managed_transform_buffer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* fix: to be consistent version in all package.xml(s)
+* refactor: replace ament_target_dependencies with target_link_libraries (`#44 <https://github.com/autowarefoundation/managed_transform_buffer/issues/44>`_)
+  ROS 2 Lyrical removed ament_target_dependencies(). The only call linked
+  autoware_agnocast_wrapper to the library when ENABLE_AGNOCAST is 1.
+  package.xml lists autoware_agnocast_wrapper as a depend with that
+  condition. So ament_auto_find_build_dependencies() finds it, and
+  ament_auto_add_library() already links it. The call only repeated this
+  link, and no target_link_libraries() call has to replace it.
+* feat: export the CMake target of the library (`#43 <https://github.com/autowarefoundation/managed_transform_buffer/issues/43>`_)
+  * feat: export the CMake target of the library
+  managed_transform_buffer calls autoware_ament_auto_package(EXPORT_LIBRARY_TARGETS) instead of ament_auto_package(). The package now installs a CMake export file, and consumers can link ${managed_transform_buffer_TARGETS}. The classic variables stay.
+  The macro comes from autoware_cmake, so the package finds autoware_cmake and requires version 1.5.0, the first release with the flag.
+  * chore: drop the version requirement on autoware_cmake
+  The version_gte attribute only reaches the Debian packages that bloom generates for the ROS build farm. rosdep and colcon ignore it, and autoware.repos pins autoware_cmake 1.5.0.
+  * ci: build autoware_cmake from source
+  The CI installs autoware_cmake with rosdep, and the ROS build farm still has 1.4.0, which does not know EXPORT_LIBRARY_TARGETS. Build it from main of its repository instead, as autoware_lanelet2_extension does.
+  ---------
+* fix: activate the TF listener when forcing dynamic mode (`#39 <https://github.com/autowarefoundation/managed_transform_buffer/issues/39>`_)
+  ManagedTransformBuffer(clock_type, force_dynamic=true) subscribes to /tf
+  and /tf_static at construction, as its documentation states. Dynamic-mode
+  lookups read only the listener-fed buffer, so without the subscription
+  every non-identity lookup times out.
+  The test runs in its own executable: the provider is a process-wide
+  singleton that cannot return to static mode, which the existing tests
+  require.
+* Contributors: Mete Fatih Cırıt, github-actions, ksuszka
+
 0.2.0 (2026-02-14)
 ------------------
 * chore: tf2_ros to hpp headers (`#26 <https://github.com/autowarefoundation/managed_transform_buffer/issues/26>`_)
