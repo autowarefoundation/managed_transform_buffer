@@ -2,8 +2,8 @@
 Changelog for package managed_transform_buffer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.4.0 (2026-12-17)
+------------------
 * fix: to be consistent version in all package.xml(s)
 * refactor: replace ament_target_dependencies with target_link_libraries (`#44 <https://github.com/autowarefoundation/managed_transform_buffer/issues/44>`_)
   ROS 2 Lyrical removed ament_target_dependencies(). The only call linked
